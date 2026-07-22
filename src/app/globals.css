@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #1b4b43;
+  --petal: #e85d75;
+  --ochre: #e8a33d;
+  --paper: #fbf6ef;
+  --charcoal: #26302c;
+  --sage: #cfe0d3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--charcoal);
+}
+
+/* Visible keyboard focus everywhere, never remove this */
+:focus-visible {
+  outline: 3px solid var(--petal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
