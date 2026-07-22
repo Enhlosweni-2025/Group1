@@ -7,13 +7,13 @@ export const metadata: Metadata = {
 const TEAM = [
   {
     name: "Gugulethu Zwane",
-    role: "Chief Executive Officer",
+    role: "Chief Executive Officer - On the right side",
     bio: "Leads strategy, partnerships, fundraising, and operations.",
     photo: "/images/team-ceo.jpg",
   },
   {
     name: "Owami",
-    role: "Finance",
+    role: "Finance - On the left side",
     bio: "Manages Eco-Blithe's finances.",
     photo: "/images/team-owami.jpg",
   },

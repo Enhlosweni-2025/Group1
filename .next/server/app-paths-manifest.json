@@ -1,8 +1,6 @@
 {
   "/team/page": "app/team/page.js",
-  "/testimonials/page": "app/testimonials/page.js",
-  "/faqs/page": "app/faqs/page.js",
-  "/blog/page": "app/blog/page.js",
-  "/contact/page": "app/contact/page.js",
-  "/admin/login/page": "app/admin/login/page.js"
+  "/about/page": "app/about/page.js",
+  "/page": "app/page.js",
+  "/contact/page": "app/contact/page.js"
 }
