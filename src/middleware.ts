@@ -3,8 +3,13 @@ import { NextRequest, NextResponse } from "next/server";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // The login page itself must stay reachable, or nobody could ever log in.
-  if (pathname === "/admin/login") {
+  // The login page, and the login/logout API routes themselves, must
+  // stay reachable, or nobody could ever log in or out.
+  if (
+    pathname === "/admin/login" ||
+    pathname === "/api/admin/login" ||
+    pathname === "/api/admin/logout"
+  ) {
     return NextResponse.next();
   }
 
