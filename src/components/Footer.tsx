@@ -54,7 +54,7 @@ export default function Footer() {
         © {new Date().getFullYear()} Eco-Blithe. Choose Health · Choose
         Dignity · Choose Sustainability.
         <br className="sm:hidden" />
-        <span className="sm:before:content-['_·_']">
+        <span className="text-ochre sm:before:content-['_·_']">
           Website by Darrell Velenkosini Nkosi -{" "}
           <a
             href="mailto:velenkosininkosi02@gmail.com"
