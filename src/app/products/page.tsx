@@ -14,19 +14,19 @@ const OFFERINGS = [
   },
   {
     name: "Menstrual Health Workshops",
-    price: "On quotation",
+    price: "Partnership Request",
     description:
       "Education sessions for schools and organisations covering menstrual health, hygiene, and confident, informed product use.",
   },
   {
     name: "Hygiene Campaigns",
-    price: "On quotation",
+    price: "Partnership Request",
     description:
       "Outreach campaigns that pair product donations with education, run in partnership with schools and community organisations.",
   },
   {
     name: "Corporate Partnerships",
-    price: "On quotation",
+    price: "Partnership Request",
     description:
       "Sponsor outreach at scale, corporate partners fund pad packs and workshops for schools in their communities of impact.",
   },
@@ -69,6 +69,29 @@ export default function ProductsPage() {
             </div>
           );
         })}
+      </div>
+
+      <div className="mt-16">
+        <h2 className="font-display text-2xl font-semibold text-ink">
+          Our Products
+        </h2>
+        <p className="mt-2 max-w-xl text-sm text-charcoal/70">
+          A closer look at the reusable sanitary pad packs.
+        </p>
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <div
+              key={n}
+              className="aspect-square overflow-hidden rounded-2xl border border-sage bg-white"
+            >
+              <img
+                src={`/images/product-${n}.jpeg`}
+                alt={`Eco-Blithe reusable sanitary pad, photo ${n}`}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

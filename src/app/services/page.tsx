@@ -52,13 +52,13 @@ export default function ServicesPage() {
             </p>
             <a
               href={buildWhatsAppLink(
-                `Hi Eco-Blithe! I'd like a quote for: ${service.name}.`
+                `Hi Eco-Blithe! I'd like to submit a partnership request for: ${service.name}.`
               )}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-block font-semibold text-ink underline decoration-petal decoration-2 underline-offset-4"
             >
-              Request a quote on WhatsApp
+              Request a Partnership on WhatsApp
             </a>
           </div>
         ))}

@@ -53,6 +53,17 @@ export default function Footer() {
       <div className="border-t border-paper/10 px-5 py-5 text-center text-xs text-paper/60">
         © {new Date().getFullYear()} Eco-Blithe. Choose Health · Choose
         Dignity · Choose Sustainability.
+        <br className="sm:hidden" />
+        <span className="sm:before:content-['_·_']">
+          Website by Darrell Velenkosini Nkosi -{" "}
+          <a
+            href="mailto:velenkosininkosi02@gmail.com"
+            className="text-ochre hover:text-sm font-semibold uppercase tracking-wide"
+          >
+            velenkosininkosi02@gmail.com
+          </a>
+        </span>
+
       </div>
     </footer>
   );

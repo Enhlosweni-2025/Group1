@@ -73,7 +73,7 @@ export default function HomePage() {
                 1 in 3
               </p>
               <p className="mt-2 text-sm text-paper/80">
-                South African girls aged 9–18 miss several school days a
+                South African girls aged 9 - 18 miss several school days a
                 month during their period
               </p>
             </div>
