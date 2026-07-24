@@ -1,65 +1,54 @@
-# Eco-Blithe website
+# Eco-Blithe Website
 
-Next.js 14 (App Router) with Tailwind and MongoDB Atlas, built for Vercel.
+A website built for Eco-Blithe, a women-led social enterprise based at
+the University of the Free State, Bloemfontein, South Africa.
+Eco-Blithe provides affordable reusable sanitary pads and menstrual
+health education to help reduce period poverty among girls and women.
 
-## What is built
+This project was built as part of the StartupX Pilot Buildathon 2026,
+a program run by BridgeWork connecting student developers with real
+small businesses.
 
-- Full design system (tailwind.config.ts, globals.css): colors, fonts, focus states, reduced motion support.
-- Layout shell: Navbar, Footer, floating WhatsAppButton on all pages.
-- Home page: hero, real period poverty stats, the Sponsor-a-Pad widget, products teaser.
-- Sponsor-a-Pad widget (components/SponsorWidget.tsx): the signature feature. Snap button counters for personal and sponsored packs, a live impact readout, and a one tap pre-filled WhatsApp order link.
-- Products page: all four offerings from the info form, each with a WhatsApp enquiry link.
-- Services page: workshops, hygiene campaigns, corporate partnerships, each with a WhatsApp quote request link.
-- About page: mission, vision, values, and the problem statement, taken directly from the info form.
-- Gallery page: grid of outreach photos with captions. See public/images/HOW_TO_ADD_PHOTOS.txt for exactly which photo goes where.
-- Team page: Gugulethu Zwane (CEO), Owami (Finance), and Nompumelelo Motaung (Marketing).
-- Testimonials page and API: visitors can read approved testimonials and submit new ones. New submissions are saved as unapproved.
-- Contact page and form: phone, email, hours, address, a WhatsApp button, and a contact form that saves messages to the database.
-- FAQs page: the confirmed questions and answers from the info form and from the client, as an accordion.
-- Blog list and single post pages, backed by MongoDB.
-- Internal post authoring page at /blog/new, protected by the admin password. New posts save as unpublished drafts.
-- Admin dashboard at /admin, protected by the admin password. Approve or unapprove testimonials, publish or unpublish blog posts, and delete either one, all from the website itself, with no need to open MongoDB Atlas directly.
+## About the Project
 
-## Before you run it
+Many girls in South Africa miss school regularly because they cannot
+afford disposable sanitary pads. Eco-Blithe addresses this by selling
+affordable reusable pad packs, running menstrual health workshops and
+hygiene campaigns at schools, and partnering with organisations that
+want to sponsor products for girls in need.
 
-1. Real photos. See public/images/HOW_TO_ADD_PHOTOS.txt for the exact file names needed and which photo goes in each one. Also add team-owami.jpg (a duplicate of team-ceo.jpg for now, until a separate cropped photo of Owami exists).
-2. Brand colors and logo. Current colors were estimated from the flyer and logo images. Update tailwind.config.ts and globals.css if the client provides exact brand colors.
-3. Choose your own ADMIN_PASSWORD, share it only with whoever should be able to approve testimonials and manage blog posts.
+This website gives Eco-Blithe an online presence, explains their
+mission and products clearly, and includes a Sponsor-a-Pad feature
+that lets visitors buy a pack for themselves, sponsor one for a girl
+who cannot afford it, or both, before sending the order through
+WhatsApp, which is how Eco-Blithe already takes orders.
 
-## Local setup
+## Built With
 
-Run these commands from inside the project folder, the one that contains this README and package.json.
+- [Next.js](https://nextjs.org/) - React framework used to build the pages
+- [Tailwind CSS](https://tailwindcss.com/) - styling
+- [MongoDB Atlas](https://www.mongodb.com/atlas) - stores testimonials, blog posts, and contact messages
+- [Vercel](https://vercel.com/) - hosting
 
-```
-npm install
-copy .env.local.example .env.local
-npm run dev
-```
+## Features
 
-Then open http://localhost:3000 in your browser.
+- Home, About, Products, Services, Gallery, Team, Testimonials, FAQs, Blog, and Contact pages
+- Sponsor-a-Pad widget: choose a quantity for yourself and a quantity to sponsor, see the total update live, and send the order through a pre-filled WhatsApp message
+- A contact form that saves messages, with basic spam protection
+- A public testimonial submission form
+- A blog with individual post pages
+- A password-protected admin dashboard for approving testimonials and publishing blog posts, so the business does not need a developer for day-to-day content updates
+- Mobile-friendly design throughout
 
-## MongoDB Atlas setup
+## Project Structure
 
-1. Create a free account at mongodb.com/cloud/atlas/register.
-2. Create a free M0 cluster.
-3. Create a database user with a username and password. Save the password somewhere safe.
-4. Under Network Access, add both your current IP address and 0.0.0.0/0, so that Vercel can also reach the database once deployed.
-5. Click Connect, choose Drivers, choose Node.js, and copy the connection string shown.
-6. Paste that string into .env.local as the value of MONGODB_URI, replacing the password placeholder with your real password, and adding eco-blithe as the database name right before the question mark.
+- `src/app` - every page on the site, one folder per page
+- `src/app/api` - behind-the-scenes routes that read from and write to the database
+- `src/components` - reusable pieces used across multiple pages, such as the navigation bar and footer
+- `src/lib` - shared helper functions
+- `src/middleware.ts` - protects the admin dashboard and the blog authoring page behind a password
+- `public/images` - all photos and the logo used on the site
 
-If you see an error containing "querySrv ECONNREFUSED" when running the site, some networks and computers block the short mongodb+srv:// connection string format. Go back to Atlas's Connect screen, choose Drivers, and select an older driver version (4.1 or earlier) to get a longer mongodb:// style connection string instead, which avoids that problem. Use that longer string in MONGODB_URI instead, keeping the same username, password, and eco-blithe database name.
+## License
 
-## Admin area
-
-Set ADMIN_PASSWORD in .env.local to any password of your choosing. Then visit /admin/login, log in with that password, and you will reach the admin dashboard. From there, testimonials can be approved, unapproved, or deleted, and blog posts (written at /blog/new) can be published, unpublished, or deleted. This same password protects /blog/new directly as well.
-
-## Deploying on Vercel
-
-1. Push this project to a GitHub repository.
-2. Go to vercel.com, sign in with GitHub, and import that repository.
-3. Before deploying, open Environment Variables and add both MONGODB_URI and ADMIN_PASSWORD, with the same values as in your .env.local file.
-4. Click Deploy.
-
-## Why this stack
-
-Next.js on Vercel was chosen instead of a separate Express server because Vercel is built around Next.js API routes running as serverless functions. A standalone Express backend would fight against that instead of using it. MongoDB Atlas is used for testimonials, blog posts, and contact form messages. Every other page is static content, which is faster to build and has nothing that can break live on Demo Day.
+Built for Eco-Blithe as part of the StartupX Pilot Buildathon 2026.

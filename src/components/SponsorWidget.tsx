@@ -21,12 +21,23 @@ function SnapCounter({
   onChange: (next: number) => void;
   accent: "ink" | "petal";
 }) {
-  const accentClass = accent === "ink" ? "bg-ink" : "bg-petal";
+  const accentBorder = accent === "ink" ? "border-ink/40" : "border-petal/50";
+
+  function handleInputChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const raw = e.target.value;
+    if (raw === "") {
+      onChange(0);
+      return;
+    }
+    const parsed = parseInt(raw, 10);
+    if (Number.isNaN(parsed)) return;
+    onChange(Math.max(0, parsed));
+  }
 
   return (
     <div className="flex flex-col items-center gap-3">
       <p className="text-sm font-semibold text-charcoal">{label}</p>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={() => onChange(Math.max(0, value - 1))}
@@ -36,18 +47,15 @@ function SnapCounter({
           –
         </button>
 
-        {/* Snap studs, echoes the physical snap closures on the reusable pads */}
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          {Array.from({ length: Math.min(value, 6) }).map((_, i) => (
-            <span
-              key={i}
-              className={`h-3 w-3 rounded-full ${accentClass} shadow-inner`}
-            />
-          ))}
-          {value === 0 && (
-            <span className="h-3 w-3 rounded-full border-2 border-dashed border-charcoal/30" />
-          )}
-        </div>
+        <input
+          type="number"
+          inputMode="numeric"
+          min={0}
+          value={value}
+          onChange={handleInputChange}
+          aria-label={`${label} quantity, type a number for bulk amounts`}
+          className={`h-11 w-16 rounded-full border-2 ${accentBorder} text-center text-lg font-semibold text-charcoal focus-visible:outline-none`}
+        />
 
         <button
           type="button"
