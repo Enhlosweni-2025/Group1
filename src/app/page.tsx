@@ -37,11 +37,11 @@ export default function HomePage() {
           </div>
 
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-pad bg-sage sm:aspect-[4/3]">
-            {/* Replace with a real outreach photo once Gugulethu shares final assets */}
             <img
               src="/images/outreach-hero.jpg"
               alt="Eco-Blithe team handing over reusable pad donations at a school"
               className="h-full w-full object-cover"
+              loading="lazy"
             />
           </div>
         </div>
@@ -62,19 +62,18 @@ export default function HomePage() {
           <div className="mt-10 grid gap-8 sm:grid-cols-3">
             <div>
               <p className="font-mono text-4xl font-semibold text-ochre">
-                7M
+                3.7M
               </p>
               <p className="mt-2 text-sm text-paper/80">
-                girls in South Africa affected by period poverty every month
+                girls in South Africa cannot afford menstrual hygiene products
               </p>
             </div>
             <div>
               <p className="font-mono text-4xl font-semibold text-ochre">
-                1 in 3
+                30%
               </p>
               <p className="mt-2 text-sm text-paper/80">
-                South African girls aged 9 - 18 miss several school days a
-                month during their period
+                of schoolgirls miss school during their periods due to lack of access
               </p>
             </div>
             <div>
@@ -87,6 +86,10 @@ export default function HomePage() {
               </p>
             </div>
           </div>
+
+          <p className="mt-8 text-xs text-paper/50">
+            Sources: MIET Africa / UNESCO Menstrual Health Country Snapshot; Women&apos;s Report Africa (2023) drawing from Statistics South Africa General Household Survey.
+          </p>
         </div>
       </section>
 

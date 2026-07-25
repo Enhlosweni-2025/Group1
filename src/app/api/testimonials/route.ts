@@ -25,9 +25,6 @@ export async function GET() {
 }
 
 // POST /api/testimonials -> stores a new testimonial as unapproved.
-// A real admin view (or Gugulethu flipping `approved` in MongoDB Atlas's
-// own web UI) is what publishes it, keeps this hackathon build honest
-// about not shipping a full admin panel by Friday.
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();

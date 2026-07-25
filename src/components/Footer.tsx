@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ComingSoonLink from "./ComingSoonLink";
 
 export default function Footer() {
   return (
@@ -11,6 +12,11 @@ export default function Footer() {
             A women-led social enterprise based at the University of the Free
             State, Bloemfontein.
           </p>
+          <div className="mt-4">
+            <ComingSoonLink className="text-sm text-ochre hover:text-white underline decoration-ochre underline-offset-4">
+              Download company profile
+            </ComingSoonLink>
+          </div>
         </div>
 
         <div>
@@ -19,15 +25,25 @@ export default function Footer() {
           </p>
           <ul className="mt-3 space-y-2 text-sm text-paper/80">
             <li>WhatsApp / Calls: +27 60 957 1894</li>
-            <li>Ecoblithe3@gmail.com</li>
-            <li>Mon-Fri, 08:00-17:00</li>
+            <li>
+              <a
+              href="mailto:ecoblithe3@gmail.com"
+              className="text-ochre/90 transition hover:text-ochre"
+            >
+              ecoblithe3@gmail.com
+            </a>
+              
+              
+              
+              </li>
+            <li>Mon - Fri, 08:00 - 17:00</li>
             <li>University of the Free State, Bloemfontein</li>
             <li>
               <a
                 href="https://www.instagram.com/ecoblithe"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-white"
+                className="text-ochre/90 transition hover:text-ochre"
               >
                 Instagram
               </a>
@@ -50,20 +66,26 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-paper/10 px-5 py-5 text-center text-xs text-paper/60">
-        © {new Date().getFullYear()} Eco-Blithe. Choose Health · Choose
-        Dignity · Choose Sustainability.
-        <br className="sm:hidden" />
-        <span className="text-ochre sm:before:content-['_·_']">
-          Website by Darrell Velenkosini Nkosi -{" "}
-          <a
-            href="mailto:velenkosininkosi02@gmail.com"
-            className="text-ochre hover:text-sm font-semibold uppercase tracking-wide"
-          >
-            velenkosininkosi02@gmail.com
-          </a>
-        </span>
-
+      {/* Bottom bar — developer credit */}
+      <div className="border-t border-paper/10 px-5 py-5">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 text-center text-xs text-paper/50 sm:flex-row sm:text-left">
+          <p>
+            © {new Date().getFullYear()} Eco-Blithe. Choose Health · Choose
+            Dignity · Choose Sustainability.
+          </p>
+          <p>
+            Designed & developed by{" "}
+            <a
+              href="mailto:velenkosininkosi02@gmail.com"
+              className="text-ochre/90 transition hover:text-ochre"
+            >
+              Darrell Velenkosini Nkosi
+            </a>
+            <span className="hidden sm:inline"> · </span>
+            <br className="sm:hidden" />
+            Full-Stack Developer · StartupX Pilot Buildathon 2026
+          </p>
+        </div>
       </div>
     </footer>
   );

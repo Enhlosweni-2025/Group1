@@ -65,6 +65,28 @@ export default function ContactPage() {
         </a>
       </div>
 
+      {/* Google Maps */}
+      <div className="mt-12">
+        <h2 className="font-display text-xl font-semibold text-ink">
+          Find us
+        </h2>
+        <div className="mt-4 overflow-hidden rounded-2xl border border-sage">
+          <iframe
+            src="https://maps.google.com/maps?q=University+of+the+Free+State,+205+Nelson+Mandela+Drive,+Park+West,+Bloemfontein,+9301&hl=en&z=16&ie=UTF8&iwloc=B&output=embed"
+            width="100%"
+            height="320"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Eco-Blithe location at University of the Free State, Bloemfontein"
+          />
+        </div>
+        <p className="mt-2 text-xs text-charcoal/50">
+          University of the Free State, 205 Nelson Mandela Drive, Park West, Bloemfontein, 9301
+        </p>
+      </div>
+
       <div className="mt-16 max-w-lg">
         <h2 className="font-display text-2xl font-semibold text-ink">
           Or send us a message

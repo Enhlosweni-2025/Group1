@@ -7,13 +7,13 @@ export const metadata: Metadata = {
 const TEAM = [
   {
     name: "Gugulethu Zwane",
-    role: "Chief Executive Officer - On the right side",
+    role: "Chief Executive Officer",
     bio: "Leads strategy, partnerships, fundraising, and operations.",
     photo: "/images/team-ceo.jpg",
   },
   {
     name: "Owami",
-    role: "Finance - On the left side",
+    role: "Finance",
     bio: "Manages Eco-Blithe's finances.",
     photo: "/images/team-owami.jpg",
   },
@@ -44,6 +44,7 @@ export default function TeamPage() {
                   src={member.photo}
                   alt={member.name}
                   className="h-full w-full object-cover"
+                  loading="lazy"
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-sm text-charcoal/40">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ComingSoonLink from "@/components/ComingSoonLink";
 
 export const metadata: Metadata = {
   title: "About Us | Eco-Blithe",
@@ -31,6 +32,13 @@ export default function AboutPage() {
         outreach to reduce period poverty. We are based at the University of
         the Free State in Bloemfontein.
       </p>
+
+      <div className="mt-8">
+        <ComingSoonLink className="inline-flex items-center gap-2 rounded-full border border-ink px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-ink hover:text-paper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download company profile
+        </ComingSoonLink>
+      </div>
 
       <div className="mt-12 grid gap-8 sm:grid-cols-2">
         <div className="rounded-2xl bg-sage/40 p-6">
